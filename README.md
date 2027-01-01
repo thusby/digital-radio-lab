@@ -4,7 +4,11 @@ How can a receiver scanning five channels per second recognise an ALE call when 
 
 That is one of the questions we want to explore in this laboratory. We can move the start of a call through the listening window, watch the energy in each of the eight tones and mark two events on the same timeline. When should the receiver stop scanning? When can it tell who is calling?
 
-**Project status** — Initial design. The [project plan](PLAN.md) describes the first experiments. No runnable flowgraphs, browser build or handbook chapters are available yet.
+## Experiment 001
+
+[Signals and FIR filters](book/index.md) starts with a simpler question. Why does averaging two adjacent samples reduce a 3 kHz tone more than a 1 kHz tone? The interactive chapter plots the waveform and spectrum, measures the output and checks it against the analytical result. Both runners read [the same saved flowgraph](flowgraphs/fir.yaml).
+
+**[Build the book and run the experiment](EXPERIMENT-001.md)** · [Native C++ runner](native/main.cpp) · [Project plan](PLAN.md)
 
 ## The Interactive Handbook of Digital Radio
 
@@ -22,6 +26,6 @@ A fading channel, a tone detector or a way to measure errors can be useful acros
 
 The lab will use public specifications and publish the inputs needed to repeat each example. Readers should be able to reproduce the work without access to a private project or a radio.
 
-See the [roadmap and verification criteria](PLAN.md) for the proposed first build and the questions still open.
+See the [roadmap and verification criteria](PLAN.md) for upcoming experiments and the questions still open.
 
 AI tools assisted with drafting the project documentation.

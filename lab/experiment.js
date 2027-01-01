@@ -144,3 +144,11 @@ stop.onclick = () => active?.abort();
 reset.onclick = () => { freq.value = '1000'; display(); };
 freq.onchange = () => display();
 display();
+
+// MyST reserves a fixed aspect ratio. On narrow screens the charts stack.
+if (window.frameElement) {
+  const frame = window.frameElement;
+  new ResizeObserver(() => {
+    frame.parentElement.style.paddingBottom = Math.ceil(document.querySelector('main').getBoundingClientRect().height) + 'px';
+  }).observe(document.querySelector('main'));
+}

@@ -4,6 +4,8 @@ The first milestone is a small experiment a reader can run both in a browser and
 
 ## 1. Prove the browser workflow
 
+The [first implementation](EXPERIMENT-001.md) runs on Linux and Chromium. Firefox, Safari and performance measurements remain open.
+
 Start with a signal generator, an FIR filter and time and frequency displays. Use one saved flowgraph for the native and WebAssembly runs.
 
 - Pin compatible revisions of GNU Radio 4, its block libraries, the control plane and Studio. Record the actual block catalogue in each build.

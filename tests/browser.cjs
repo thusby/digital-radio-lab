@@ -10,6 +10,14 @@ const fs = require('node:fs');
   });
   try {
     const page = await browser.newPage();
+    const native = new Map();
+    if (process.env.NATIVE_RESULTS) {
+      for (const line of fs.readFileSync(process.env.NATIVE_RESULTS, 'utf8').split('\n')) {
+        const match = line.match(/^(\d+) Hz +RMS ([\d.]+)/);
+        if (match) native.set(Number(match[1]), Number(match[2]));
+      }
+      assert.ok(native.has(1000) && native.has(3000));
+    }
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('response', r => { if (r.status() >= 400) console.warn(r.status(), r.url()); });
@@ -32,7 +40,10 @@ const fs = require('node:fs');
       console.log(hz, rms, await status.innerText());
       assert.match(await status.innerText(), /^Pass/);
       assert.ok(Math.abs(rms - Math.cos(Math.PI * hz / 8000) / Math.SQRT2) < 1e-6);
-      if (hz === 1000 && process.env.SCREENSHOT) await page.screenshot({path:process.env.SCREENSHOT});
+      if (native.has(hz)) assert.ok(Math.abs(rms-native.get(hz)) < 1e-6);
+      if (hz === 1000 && process.env.SCREENSHOT) {
+        await page.screenshot({path:process.env.SCREENSHOT, fullPage:true});
+      }
     }
     await run.click();
     await lab.locator('#stop').click();
@@ -43,6 +54,14 @@ const fs = require('node:fs');
     await run.click();
     await lab.getByText(/^Pass/).waitFor({timeout:10000});
     console.log('Stop, reset and restart passed');
+    await page.setViewportSize({width:390,height:844});
+    await page.waitForFunction(() => {
+      const frame = document.querySelector('iframe[src*="lab/index.html"]');
+      const doc = frame?.contentDocument;
+      return doc && doc.body.scrollWidth <= frame.clientWidth &&
+        doc.querySelector('main').offsetHeight <= frame.clientHeight;
+    }, null, {timeout:5000});
+    console.log('Narrow layout fits');
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
