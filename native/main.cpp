@@ -38,6 +38,7 @@ int main(int argc, char** argv) try {
     blocks.insert<Capture>("=gr::studio::StudioSeriesSink<float32>");
     gr::PluginLoader loader(blocks, schedulers, {});
     adapt(source, "tone_frequency:", "frequency:");
+    adapt(source, "signal_type: sin", "signal_type: Sin");
     adapt(source, "in#0", "in");
 
     for (int hz : {1000, 3000}) {

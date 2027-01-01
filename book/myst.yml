@@ -1,0 +1,7 @@
+version: 1
+project:
+  title: Digital Radio Laboratory
+  toc:
+    - file: index.md
+site:
+  template: book-theme
