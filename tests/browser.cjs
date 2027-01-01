@@ -23,6 +23,7 @@ const fs = require('node:fs');
     page.on('response', r => { if (r.status() >= 400) console.warn(r.status(), r.url()); });
     await page.goto('http://127.0.0.1:8765/');
     console.log(browser.version(), await page.title());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const iframe = page.locator('iframe[src*="lab/index.html"]');
     await iframe.waitFor({timeout: 8000});
     const lab = iframe.contentFrame();

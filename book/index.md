@@ -20,11 +20,10 @@ output. Now try **3 kHz**, keeping the filter unchanged.
 The two coefficients are both 0.5. Each output is the mean of the present
 sample and its predecessor.
 
-$$
-y[n] = (x[n]+x[n-1])/2, \qquad |H(f)| = |\cos(\pi f/8000)|.
-$$
+- Output sample **y[n] = (x[n] + x[n − 1]) / 2**
+- Amplitude gain **|H(f)| = |cos(π f / 8000)|**, with frequency in hertz
 
-A unit sine has RMS amplitude $1/\sqrt{2}$. Multiply by the filter gain to
+A unit sine has RMS amplitude **1/√2**. Multiply by the filter gain to
 predict the output. These are reference values even when WebAssembly is unavailable.
 
 | Tone | Gain | Output RMS |
