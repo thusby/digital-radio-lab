@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>001 · Two-tap FIR | Digital Radio Laboratory</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><strong>001 / FIR</strong><span>8 kHz · 2 taps</span><a href="fir.yaml" download>Graph ↓</a></header>
+  <div class="controls">
+    <label for="freq">Tone</label>
+    <select id="freq">
+      <option value="500">500 Hz</option><option value="1000" selected>1 kHz</option>
+      <option value="1500">1.5 kHz</option><option value="2000">2 kHz</option>
+      <option value="2500">2.5 kHz</option><option value="3000">3 kHz</option>
+      <option value="3500">3.5 kHz</option>
+    </select>
+    <button id="run">Run</button><button id="stop" disabled>Stop</button><button id="reset">Reset</button>
+  </div>
+  <div class="plots">
+    <figure><figcaption>Waveform · 4 ms</figcaption><canvas id="time" width="640" height="260" aria-label="Amplitude against time"></canvas></figure>
+    <figure><figcaption>Amplitude spectrum · kHz</figcaption><canvas id="spectrum" width="640" height="260" aria-label="One-sided amplitude spectrum"></canvas></figure>
+  </div>
+  <div class="legend"><span>┄ Input model</span> <b>━ FIR output</b></div>
+  <div class="readings"><div>Predicted RMS <output id="expected"></output></div>
+    <div>Measured RMS <output id="measured"></output></div><div>Peak error <output id="error"></output></div></div>
+  <div role="status" id="status"></div>
+</main>
+<script type="module" src="experiment.js"></script>
+</html>
