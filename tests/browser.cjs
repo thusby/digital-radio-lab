@@ -21,7 +21,7 @@ const fs = require('node:fs');
     const status = lab.locator('#status');
     await lab.getByText(/Input preview/).waitFor({timeout:5000});
     const graph = await lab.locator('a[download]').getAttribute('href');
-    const resp = await page.request.get('/lab/' + graph);
+    const resp = await page.request.get(new URL('/lab/' + graph, page.url()).href);
     assert.equal(await resp.text(), fs.readFileSync('flowgraphs/fir.yaml','utf8'));
     const run = lab.locator('#run');
     for (const hz of [1000,3000,500,1500,2000,2500,3500]) {
